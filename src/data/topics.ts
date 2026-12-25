@@ -22,8 +22,8 @@ interface Topic {
 export const topics: Topic[] = [
   {
     id: 1,
-    title: 'Основные фразы',
-    description: 'Самые нужные фразы на каждый день',
+    title: 'Приветствия',
+    description: 'Приветствие, прощание и благодарность',
     icon: MessageCircle,
     color: 'pink',
     count: 5,

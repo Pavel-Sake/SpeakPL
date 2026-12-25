@@ -1,13 +1,15 @@
+export interface Lesson {
+  id: number
+  topicId: number
+  russian: string
+  polish: string
+}
 
-  interface Lesson {
-    id: number
-    topicId: number
-    russian: string
-    polish: string
-  }
+type LessonsByTopic = {
+  [topicId: string]: Lesson[]
+}
 
-export const lessons: Lesson[] = [
-  // Основные фразы
+const lesson1: Lesson[] = [
   {
     id: 1,
     topicId: 1,
@@ -38,24 +40,48 @@ export const lessons: Lesson[] = [
     russian: 'До свидания!',
     polish: 'Do widzenia!',
   },
-
-  // Знакомство
   {
     id: 6,
-    topicId: 2,
-    russian: 'Меня зовут Павел.',
-    polish: 'Mam na imię Paweł.',
+    topicId: 1,
+    russian: 'Хорошо, спасибо!',
+    polish: 'Dobrze, dziękuję!',
   },
   {
     id: 7,
-    topicId: 2,
-    russian: 'Я из России.',
-    polish: 'Jestem z Rosji.',
+    topicId: 1,
+    russian: 'Добрый вечер!',
+    polish: 'Dobry wieczór!',
   },
   {
     id: 8,
-    topicId: 2,
-    russian: 'Очень приятно!',
-    polish: 'Miło mi!',
-  }
+    topicId: 1,
+    russian: 'Спокойной ночи!',
+    polish: 'Dobranoc!',
+  },
+  {
+    id: 9,
+    topicId: 1,
+    russian: 'Пожалуйста',
+    polish: 'Proszę',
+  },
+  {
+    id: 10,
+    topicId: 1,
+    russian: 'Извините / Простите',
+    polish: 'Przepraszam',
+  },
+  {
+    id: 11,
+    topicId: 1,
+    russian: 'Пока!',
+    polish: 'Pa!',
+  },
+  {
+    id: 12,
+    topicId: 1,
+    russian: 'Да / Нет',
+    polish: 'Tak / Nie',
+  },
 ]
+
+export const lessons: LessonsByTopic = { '1': lesson1 }

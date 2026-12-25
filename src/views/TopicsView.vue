@@ -1,75 +1,7 @@
 <script setup lang="ts">
-import {
-  MessageCircle,
-  Plane,
-  House,
-  Utensils,
-  GraduationCap,
-  Briefcase,
-  ChevronRight,
-  Trophy,
-} from 'lucide-vue-next'
+import { ChevronRight, Trophy } from 'lucide-vue-next'
 
-import { computed } from 'vue'
 import { topics } from '../data/topics'
-
-
-// const topics = ref([
-//   {
-//     id: 1,
-//     title: 'Основные фразы',
-//     count: 20,
-//     icon: MessageCircle,
-//     color: 'pink',
-//     progress: 0,
-//   },
-//   {
-//     id: 2,
-//     title: 'Путешествия',
-//     count: 20,
-//     icon: Plane,
-//     color: 'purple',
-//     progress: 0,
-//   },
-//   {
-//     id: 3,
-//     title: 'Быт и жизнь',
-//     count: 20,
-//     icon: House,
-//     color: 'orange',
-//     progress: 0,
-//   },
-//   {
-//     id: 4,
-//     title: 'Еда и напитки',
-//     count: 20,
-//     icon: Utensils,
-//     color: 'blue',
-//     progress: 0,
-//   },
-//   {
-//     id: 5,
-//     title: 'Грамматика',
-//     count: 25,
-//     icon: GraduationCap,
-//     color: 'purple',
-//     progress: 0,
-//   },
-//   {
-//     id: 6,
-//     title: 'Работа и учёба',
-//     count: 20,
-//     icon: Briefcase,
-//     color: 'blue',
-//     progress: 0,
-//   },
-// ])
-
-const totalPhrases = computed(() => topics.reduce((sum, topic) => sum + topic.count, 0))
-
-const learnedPhrases = computed(() => topics.reduce((sum, topic) => sum + topic.progress, 0))
-
-const progress = computed(() => Math.round((learnedPhrases.value / totalPhrases.value) * 100))
 </script>
 
 <template>
@@ -100,15 +32,6 @@ const progress = computed(() => Math.round((learnedPhrases.value / totalPhrases.
         <div class="topic-info">
           <h3>{{ topic.title }}</h3>
           <p>{{ topic.count }} фраз</p>
-
-          <!-- <div class="mini-progress">
-            <div
-              class="mini-progress-fill"
-              :style="{
-                width: `${(topic.progress / topic.count) * 100}%`,
-              }"
-            ></div>
-          </div> -->
         </div>
 
         <ChevronRight class="arrow" :size="25" />
@@ -121,7 +44,7 @@ const progress = computed(() => Math.round((learnedPhrases.value / totalPhrases.
         <Trophy :size="42" />
       </div>
 
-      <div class="progress-info">
+      <!-- <div class="progress-info">
         <h3>Ваш прогресс</h3>
         <p>{{ learnedPhrases }} из {{ totalPhrases }} фраз</p>
 
@@ -130,7 +53,7 @@ const progress = computed(() => Math.round((learnedPhrases.value / totalPhrases.
         </div>
       </div>
 
-      <div class="progress-percent">{{ progress }}%</div>
+      <div class="progress-percent">{{ progress }}%</div> -->
     </section>
   </div>
 </template>

@@ -34,7 +34,6 @@ export default defineConfigWithVueTs(
           arrayDestructuring: true,
         },
       ],
-
       // Тип возвращаемого значения функций
       '@typescript-eslint/explicit-function-return-type': 'error',
 
