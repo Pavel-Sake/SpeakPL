@@ -12,7 +12,7 @@
 <script setup lang="ts">
 import { useRouter, type Router } from 'vue-router'
 import { ArrowLeft } from 'lucide-vue-next'
-import { type Lesson } from '../data/lessons'
+import { type Lesson } from '../types/types'
 
 const router: Router = useRouter()
 

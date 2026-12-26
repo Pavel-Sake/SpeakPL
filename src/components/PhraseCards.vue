@@ -21,7 +21,7 @@
 </template>
 
 <script setup lang="ts">
-import { type Lesson } from '../data/lessons'
+import { type Lesson } from '../types/types'
 import { Volume2 } from 'lucide-vue-next'
 import { computed } from 'vue'
 

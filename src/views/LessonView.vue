@@ -24,8 +24,8 @@
           :current-lesson="currentLesson"
           :current-stage="currentStage"
           :show-polish="showPolish"
-          :sourcesLanguage=LANGUAGE.RUSSIAN
-          :targetLanguage=LANGUAGE.POLISH
+          :sourcesLanguage="LANGUAGE.RUSSIAN"
+          :targetLanguage="LANGUAGE.POLISH"
         />
 
         <!-- Status -->
@@ -77,9 +77,10 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onUnmounted, type Ref } from 'vue'
+import { ref, computed, onUnmounted, type Ref, type ComputedRef } from 'vue'
 import { useRoute, type RouteLocationNormalizedLoaded } from 'vue-router'
-import { lessons, type Lesson } from '../data/lessons'
+import { lessons } from '../data/lessons'
+import { type Lesson } from '../types/types'
 import { topics } from '../data/topics'
 import ControlsComponent from '../components/ControlsComponent.vue'
 import ProgressTrack from '../components/ProgressTrack.vue'
@@ -90,7 +91,29 @@ import { LANGUAGE } from '../types/types'
 const route: RouteLocationNormalizedLoaded = useRoute()
 const topicId: number = Number(route.params.id || 1)
 
-const topicLessons: Ref<Lesson[]> = computed(() => lessons[topicId] || [])
+function shuffleArray<T>(items: readonly T[]): T[] {
+  const result = [...items]
+
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    const current = result[i]
+    const target = result[j]
+
+    if (current !== undefined && target !== undefined) {
+      result[i] = target
+      result[j] = current
+    }
+  }
+
+  return result
+}
+
+const topicLessons: ComputedRef<Lesson[]> = computed(() => {
+  const baseLessons = lessons[topicId] ?? []
+  const duplicatedLessons = [...baseLessons, ...baseLessons]
+
+  return shuffleArray(duplicatedLessons)
+})
 
 console.log('topicLessons', topicLessons)
 
