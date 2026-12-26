@@ -1,9 +1,3 @@
-<script setup lang="ts">
-import { ChevronRight, Trophy } from 'lucide-vue-next'
-
-import { topics } from '../data/topics'
-</script>
-
 <template>
   <div class="topics-page">
     <!-- Header -->
@@ -30,33 +24,27 @@ import { topics } from '../data/topics'
         </div>
 
         <div class="topic-info">
-          <h3>{{ topic.title }}</h3>
-          <p>{{ topic.count }} фраз</p>
+          <h3>{{ topic.title }}: {{ topic.id }}</h3>
+          <p>{{ topicCount(topic.id) }} фраз</p>
         </div>
 
         <ChevronRight class="arrow" :size="25" />
       </router-link>
     </section>
-
-    <!-- Overall progress -->
-    <section class="progress-card">
-      <div class="trophy">
-        <Trophy :size="42" />
-      </div>
-
-      <!-- <div class="progress-info">
-        <h3>Ваш прогресс</h3>
-        <p>{{ learnedPhrases }} из {{ totalPhrases }} фраз</p>
-
-        <div class="progress-bar">
-          <div class="progress-fill" :style="{ width: `${progress}%` }"></div>
-        </div>
-      </div>
-
-      <div class="progress-percent">{{ progress }}%</div> -->
-    </section>
   </div>
 </template>
+
+<script setup lang="ts">
+import { ChevronRight } from 'lucide-vue-next'
+import { topics } from '../data/topics'
+import { type Lesson } from '../types/types'
+import { lessons } from '../data/lessons'
+
+function topicCount(topicId: number): number {
+  const lessonsForTopic: Lesson[] = lessons[topicId] || []
+  return lessonsForTopic.length
+}
+</script>
 
 <style scoped>
 .topics-page {
@@ -213,58 +201,6 @@ import { topics } from '../data/topics'
   flex-shrink: 0;
 }
 
-/* Overall progress */
-
-.progress-card {
-  display: flex;
-  align-items: center;
-  gap: 25px;
-
-  margin-top: 40px;
-  padding: 25px 35px;
-
-  background: #fce5ed;
-  border-radius: 25px;
-}
-
-.trophy {
-  color: #f4a900;
-}
-
-.progress-info {
-  flex: 1;
-}
-
-.progress-info h3 {
-  margin: 0 0 8px;
-  font-size: 21px;
-}
-
-.progress-info p {
-  margin: 0;
-  color: #655b83;
-}
-
-.progress-bar {
-  height: 14px;
-  margin-top: 15px;
-  background: #ead4e4;
-  border-radius: 20px;
-  overflow: hidden;
-}
-
-.progress-fill {
-  height: 100%;
-  background: #ed2850;
-  border-radius: 20px;
-  transition: width 0.3s;
-}
-
-.progress-percent {
-  font-size: 34px;
-  font-weight: 750;
-}
-
 /* Responsive */
 
 @media (max-width: 900px) {
@@ -313,11 +249,6 @@ import { topics } from '../data/topics'
 
   .topic-info p {
     font-size: 14px;
-  }
-
-  .progress-card {
-    padding: 20px 15px;
-    gap: 12px;
   }
 }
 </style>

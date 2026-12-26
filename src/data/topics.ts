@@ -38,9 +38,9 @@ export const topics: Topic[] = [
   },
   {
     id: 3,
-    title: 'Путешествия',
-    description: 'Фразы для поездок и путешествий',
-    icon: Plane,
+    title: 'Цифры и числа 1-20',
+    description: 'Учимся считать и называть числа',
+    icon: GraduationCap,
     color: 'orange',
     count: 5,
   },

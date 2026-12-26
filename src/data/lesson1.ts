@@ -2,6 +2,7 @@
 import { type Lesson } from '../types/types'
 
 
+// title: 'Приветствие',
 export const lesson1: Lesson[] = [
   {
     id: 1,
@@ -74,5 +75,23 @@ export const lesson1: Lesson[] = [
     topicId: 1,
     russian: 'Да / Нет',
     polish: 'Tak / Nie',
+  },
+  {
+    id: 13,
+    topicId: 1,
+    russian: 'Ничего страшного / Не беда',
+    polish: 'Nie szkodzi',
+  },
+  {
+    id: 14,
+    topicId: 1,
+    russian: 'Приветствия',
+    polish: 'Powitania',
+  },
+  {
+    id: 15,
+    topicId: 1,
+    russian: 'Прощания',
+    polish: 'Pożegnania',
   },
 ]
