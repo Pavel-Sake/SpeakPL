@@ -13,61 +13,52 @@
       <ProgressTrack :progress="progress" />
 
       <!-- Main -->
-      <main class="lesson-content">
-        <span class="label">ТРЕНАЖЁР ПОЛЬСКОГО</span>
+      <main class="lesson-wrapper">
+        <div class="lesson-content">
+          <SettingsPanel
+            class="settings-panel"
+            v-model:switchSpeed="switchSpeed"
+            v-model:speechSpeed="speechSpeed"
+            v-model:shuffleLessons="shuffleLessons"
+            v-model:repeatCount="repeatCount"
+          />
 
-        <h1>Тема: {{ topicTitle }}</h1>
+          <span class="label">ТРЕНАЖЁР ПОЛЬСКОГО</span>
 
-        <p class="subtitle">Сначала слушай русский, затем польский</p>
+          <h1>Тема: {{ topicTitle }}</h1>
 
-        <PhraseCards
-          :current-lesson="currentLesson"
-          :current-stage="currentStage"
-          :show-polish="showPolish"
-          :sourcesLanguage="LANGUAGE.RUSSIAN"
-          :targetLanguage="LANGUAGE.POLISH"
-        />
+          <p class="subtitle">Сначала слушай русский, затем польский</p>
 
-        <!-- Status -->
-        <div class="status">
-          <span v-if="isPlaying && currentStage === LANGUAGE.RUSSIAN">
-            🔊 Произносится на русском...
-          </span>
+          <PhraseCards
+            :current-lesson="currentLesson"
+            :current-stage="currentStage"
+            :show-polish="showPolish"
+            :sourcesLanguage="LANGUAGE.RUSSIAN"
+            :targetLanguage="LANGUAGE.POLISH"
+          />
 
-          <span v-else-if="isPlaying && currentStage === LANGUAGE.POLISH">
-            🔊 Произносится на польском...
-          </span>
+          <!-- Status -->
+          <div class="status">
+            <span v-if="isPlaying && currentStage === LANGUAGE.RUSSIAN">
+              🔊 Произносится на русском...
+            </span>
 
-          <span v-else-if="currentStage === 'finished'"> 🎉 Тренировка завершена! </span>
+            <span v-else-if="isPlaying && currentStage === LANGUAGE.POLISH">
+              🔊 Произносится на польском...
+            </span>
 
-          <span v-else> Нажмите Play, чтобы начать </span>
-        </div>
+            <span v-else-if="currentStage === 'finished'"> 🎉 Тренировка завершена! </span>
 
-        <ControlsComponent
-          :is-playing="isPlaying"
-          @play="play"
-          @pause="pause"
-          @next="next"
-          @previous="previous"
-        />
-        <div class="settings-controls">
-          <div class="setting">
-            <label>
-              Переключение фраз:
-              <span>{{ switchSpeed }} сек.</span>
-            </label>
-
-            <input v-model.number="switchSpeed" type="range" min="1" max="10" step="1" />
+            <span v-else> Нажмите Play, чтобы начать </span>
           </div>
 
-          <div class="setting">
-            <label>
-              Скорость речи:
-              <span>{{ speechSpeed.toFixed(2) }}x</span>
-            </label>
-
-            <input v-model.number="speechSpeed" type="range" min="0.5" max="1.5" step="0.05" />
-          </div>
+          <ControlsComponent
+            :is-playing="isPlaying"
+            @play="play"
+            @pause="pause"
+            @next="next"
+            @previous="previous"
+          />
         </div>
       </main>
     </template>
@@ -87,9 +78,19 @@ import ProgressTrack from '../components/ProgressTrack.vue'
 import StepHeader from '../components/StepHeader.vue'
 import PhraseCards from '../components/PhraseCards.vue'
 import { LANGUAGE } from '../types/types'
+import SettingsPanel from '../components/SettingsPanel.vue'
 
 const route: RouteLocationNormalizedLoaded = useRoute()
 const topicId: number = Number(route.params.id || 1)
+
+const currentIndex: Ref<number> = ref(0)
+const isPlaying: Ref<boolean> = ref(false)
+const showPolish: Ref<boolean> = ref(false)
+const currentStage: Ref<string> = ref('')
+const switchSpeed: Ref<number> = ref(2)
+const speechSpeed: Ref<number> = ref(0.85)
+const repeatCount: Ref<number> = ref(2)
+const shuffleLessons: Ref<boolean> = ref(false)
 
 function shuffleArray<T>(items: readonly T[]): T[] {
   const result = [...items]
@@ -110,23 +111,17 @@ function shuffleArray<T>(items: readonly T[]): T[] {
 
 const topicLessons: ComputedRef<Lesson[]> = computed(() => {
   const baseLessons = lessons[topicId] ?? []
-  const duplicatedLessons = [...baseLessons, ...baseLessons]
 
-  return shuffleArray(duplicatedLessons)
+  // Повторяем массив выбранное количество раз
+  const duplicatedLessons = Array.from({ length: repeatCount.value }, () => baseLessons).flat()
+
+  // Перемешиваем только если включена настройка
+  return shuffleLessons.value ? shuffleArray(duplicatedLessons) : duplicatedLessons
 })
-
-console.log('topicLessons', topicLessons)
 
 const topicTitle: Ref<string> = computed(() => {
   return topics.find((item) => item.id === topicId)?.title || 'Тема'
 })
-
-const currentIndex: Ref<number> = ref(0)
-const isPlaying: Ref<boolean> = ref(false)
-const showPolish: Ref<boolean> = ref(false)
-const currentStage: Ref<string> = ref('')
-const switchSpeed: Ref<number> = ref(2)
-const speechSpeed: Ref<number> = ref(0.85)
 
 let timer: ReturnType<typeof setTimeout> | null = null
 let session: number = 0
@@ -161,7 +156,7 @@ function speak(text: string, lang: string): Promise<void> {
     const utterance: SpeechSynthesisUtterance = new SpeechSynthesisUtterance(text)
 
     utterance.lang = lang
-    utterance.rate = 0.85
+    utterance.rate = speechSpeed.value
 
     utterance.onend = resolve
     utterance.onerror = resolve
@@ -192,7 +187,7 @@ async function playLesson(id: number): Promise<void> {
   showPolish.value = false
 
   // Русское предложение
-  currentStage.value = 'russian'
+  currentStage.value = LANGUAGE.RUSSIAN
 
   await speak(lesson.russian, 'ru-RU')
 
@@ -204,7 +199,7 @@ async function playLesson(id: number): Promise<void> {
 
   // Показываем польский перевод
   showPolish.value = true
-  currentStage.value = 'polish'
+  currentStage.value = LANGUAGE.POLISH
 
   await speak(lesson.polish, 'pl-PL')
 
@@ -312,14 +307,29 @@ onUnmounted(() => {
   font-weight: 700;
 }
 
+.lesson-wrapper {
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+
 .lesson-content {
+  width: 100%;
   max-width: 600px;
   margin: 55px auto;
+
   text-align: center;
 
   @media (max-width: 600px) {
     margin: 35px auto;
   }
+}
+
+.settings-panel {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 10;
 }
 
 .label {
@@ -353,49 +363,5 @@ h1 {
 .empty {
   padding: 100px 20px;
   text-align: center;
-}
-
-.settings-controls {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-  margin-left: 20px;
-
-  @media (max-width: 700px) {
-    flex-direction: column;
-    align-items: stretch;
-    margin: 15px 0;
-    width: 100%;
-  }
-}
-
-.setting {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  min-width: 150px;
-}
-
-.setting {
-  label {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    font-size: 12px;
-    color: #777;
-  }
-}
-
-.setting label span {
-  color: #e56b85;
-  font-weight: 600;
-}
-
-.setting {
-  input {
-    width: 100%;
-    accent-color: #e56b85;
-    cursor: pointer;
-  }
 }
 </style>
