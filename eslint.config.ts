@@ -22,11 +22,9 @@ export default defineConfigWithVueTs(
 
   {
     rules: {
-      // Типы переменных
       '@typescript-eslint/typedef': [
         'error',
         {
-          variableDeclaration: true,
           parameter: true,
           propertyDeclaration: true,
           memberVariableDeclaration: true,

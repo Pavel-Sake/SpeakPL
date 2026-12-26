@@ -58,7 +58,7 @@ const menuItems = [
 ]
 </script>
 
-<style scoped>
+<style scoped lang="scss">
 .sidebar {
   position: relative;
   width: 218px;
@@ -96,22 +96,28 @@ const menuItems = [
   flex-shrink: 0;
 }
 
-.polish-flag div {
-  height: 50%;
-  margin-top: 50%;
-  background: #e91e48;
+.polish-flag {
+  div {
+    height: 50%;
+    margin-top: 50%;
+    background: #e91e48;
+  }
 }
 
-.logo-text h2 {
-  font-size: 23px;
-  margin: 0;
-  color: #17172f;
-  font-weight: 750;
+.logo-text {
+  h2 {
+    font-size: 23px;
+    margin: 0;
+    color: #17172f;
+    font-weight: 750;
+  }
 }
 
-.logo-text span {
-  font-size: 13px;
-  color: #77718d;
+.logo-text {
+  span {
+    font-size: 13px;
+    color: #77718d;
+  }
 }
 
 /* Navigation */
@@ -171,17 +177,17 @@ const menuItems = [
   height: 15px;
   background: #f9dce6;
   border-radius: 30px 30px 0 0;
-}
 
-.cloud::before {
-  content: '';
-  position: absolute;
-  width: 27px;
-  height: 27px;
-  left: 13px;
-  bottom: 0;
-  background: inherit;
-  border-radius: 50%;
+  &::before {
+    content: '';
+    position: absolute;
+    width: 27px;
+    height: 27px;
+    left: 13px;
+    bottom: 0;
+    background: inherit;
+    border-radius: 50%;
+  }
 }
 
 .cloud-one {
@@ -221,11 +227,13 @@ const menuItems = [
   padding: 12px 8px;
 }
 
-.tower-body span {
-  width: 7px;
-  height: 12px;
-  background: #c65e78;
-  border-radius: 2px;
+.tower-body {
+  span {
+    width: 7px;
+    height: 12px;
+    background: #c65e78;
+    border-radius: 2px;
+  }
 }
 
 .city-bottom {

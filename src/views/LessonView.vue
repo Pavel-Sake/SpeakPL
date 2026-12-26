@@ -1,13 +1,93 @@
+<template>
+  <div class="lesson-page">
+    <template v-if="currentLesson">
+      <!-- Header -->
+      <StepHeader
+        :current-index="currentIndex"
+        :topic-lessons="topicLessons"
+        path="/topics"
+        title=" Назад к темам"
+      />
+
+      <!-- Progress -->
+      <ProgressTrack :progress="progress" />
+
+      <!-- Main -->
+      <main class="lesson-content">
+        <span class="label">ТРЕНАЖЁР ПОЛЬСКОГО</span>
+
+        <h1>Тема: {{ topicTitle }}</h1>
+
+        <p class="subtitle">Сначала слушай русский, затем польский</p>
+
+        <PhraseCards
+          :current-lesson="currentLesson"
+          :current-stage="currentStage"
+          :show-polish="showPolish"
+          :sourcesLanguage=LANGUAGE.RUSSIAN
+          :targetLanguage=LANGUAGE.POLISH
+        />
+
+        <!-- Status -->
+        <div class="status">
+          <span v-if="isPlaying && currentStage === LANGUAGE.RUSSIAN">
+            🔊 Произносится на русском...
+          </span>
+
+          <span v-else-if="isPlaying && currentStage === LANGUAGE.POLISH">
+            🔊 Произносится на польском...
+          </span>
+
+          <span v-else-if="currentStage === 'finished'"> 🎉 Тренировка завершена! </span>
+
+          <span v-else> Нажмите Play, чтобы начать </span>
+        </div>
+
+        <ControlsComponent
+          :is-playing="isPlaying"
+          @play="play"
+          @pause="pause"
+          @next="next"
+          @previous="previous"
+        />
+        <div class="settings-controls">
+          <div class="setting">
+            <label>
+              Переключение фраз:
+              <span>{{ switchSpeed }} сек.</span>
+            </label>
+
+            <input v-model.number="switchSpeed" type="range" min="1" max="10" step="1" />
+          </div>
+
+          <div class="setting">
+            <label>
+              Скорость речи:
+              <span>{{ speechSpeed.toFixed(2) }}x</span>
+            </label>
+
+            <input v-model.number="speechSpeed" type="range" min="0.5" max="1.5" step="0.05" />
+          </div>
+        </div>
+      </main>
+    </template>
+
+    <div v-else class="empty">В этой теме пока нет предложений.</div>
+  </div>
+</template>
+
 <script setup lang="ts">
 import { ref, computed, onUnmounted, type Ref } from 'vue'
-import { useRoute, useRouter, type RouteLocationNormalizedLoaded, type Router } from 'vue-router'
+import { useRoute, type RouteLocationNormalizedLoaded } from 'vue-router'
 import { lessons, type Lesson } from '../data/lessons'
 import { topics } from '../data/topics'
-import { Play, Pause, Square, SkipBack, SkipForward, ArrowLeft, Volume2 } from 'lucide-vue-next'
+import ControlsComponent from '../components/ControlsComponent.vue'
+import ProgressTrack from '../components/ProgressTrack.vue'
+import StepHeader from '../components/StepHeader.vue'
+import PhraseCards from '../components/PhraseCards.vue'
+import { LANGUAGE } from '../types/types'
 
 const route: RouteLocationNormalizedLoaded = useRoute()
-const router: Router = useRouter()
-
 const topicId: number = Number(route.params.id || 1)
 
 const topicLessons: Ref<Lesson[]> = computed(() => lessons[topicId] || [])
@@ -175,123 +255,17 @@ onUnmounted(() => {
 })
 </script>
 
-<template>
-  <div class="lesson-page">
-    <template v-if="currentLesson">
-      <!-- Header -->
-      <header class="header">
-        <button class="back-button" @click="router.push('/topics')">
-          <ArrowLeft :size="19" />
-          Назад к темам
-        </button>
-
-        <span class="counter"> {{ currentIndex + 1 }} / {{ topicLessons.length }} </span>
-      </header>
-
-      <!-- Progress -->
-      <div class="progress-track">
-        <div class="progress-fill" :style="{ width: progress + '%' }"></div>
-      </div>
-
-      <!-- Main -->
-      <main class="lesson-content">
-        <span class="label">ТРЕНАЖЁР ПОЛЬСКОГО</span>
-
-        <h1>Тема: {{ topicTitle }}</h1>
-
-        <p class="subtitle">Сначала слушай русский, затем польский</p>
-
-        <!-- Russian -->
-        <section class="phrase-card russian">
-          <span class="language">РУССКИЙ</span>
-
-          <h2>{{ currentLesson.russian }}</h2>
-
-          <Volume2 :size="22" :class="{ active: currentStage === 'russian' }" />
-        </section>
-
-        <!-- Polish -->
-        <section class="phrase-card polish" :class="{ hidden: !showPolish }">
-          <span class="language">POLSKI</span>
-
-          <h2>{{ showPolish ? currentLesson.polish : '••••••••••' }}</h2>
-
-          <Volume2 v-if="showPolish" :size="22" :class="{ active: currentStage === 'polish' }" />
-
-          <p v-if="!showPolish">Перевод появится после русского предложения</p>
-        </section>
-
-        <!-- Status -->
-        <div class="status">
-          <span v-if="isPlaying && currentStage === 'russian'">
-            🔊 Произносится на русском...
-          </span>
-
-          <span v-else-if="isPlaying && currentStage === 'polish'">
-            🔊 Произносится на польском...
-          </span>
-
-          <span v-else-if="currentStage === 'finished'"> 🎉 Тренировка завершена! </span>
-
-          <span v-else> Нажмите Play, чтобы начать </span>
-        </div>
-
-        <!-- Controls -->
-        <div class="controls">
-          <button class="control-button" @click="previous">
-            <SkipBack :size="22" />
-          </button>
-
-          <button v-if="!isPlaying" class="play-button" @click="play">
-            <Play :size="30" fill="white" />
-          </button>
-
-          <button v-else class="play-button" @click="pause">
-            <Pause :size="30" fill="white" />
-          </button>
-
-          <button class="control-button" @click="next">
-            <SkipForward :size="22" />
-          </button>
-        </div>
-
-        <button class="stop-button" @click="stop">
-          <Square :size="15" />
-          Stop
-        </button>
-        <div class="settings-controls">
-          <div class="setting">
-            <label>
-              Переключение фраз:
-              <span>{{ switchSpeed }} сек.</span>
-            </label>
-
-            <input v-model.number="switchSpeed" type="range" min="1" max="10" step="1" />
-          </div>
-
-          <div class="setting">
-            <label>
-              Скорость речи:
-              <span>{{ speechSpeed.toFixed(2) }}x</span>
-            </label>
-
-            <input v-model.number="speechSpeed" type="range" min="0.5" max="1.5" step="0.05" />
-          </div>
-        </div>
-      </main>
-    </template>
-
-    <div v-else class="empty">В этой теме пока нет предложений.</div>
-  </div>
-</template>
-
-<style scoped>
+<style scoped lang="scss">
 .lesson-page {
   min-height: calc(100vh - 40px);
   padding: 25px;
   border-radius: 25px;
   background: #fcf9fd;
   color: #19182f;
+
+  @media (max-width: 600px) {
+    padding: 15px;
+  }
 }
 
 .header {
@@ -315,24 +289,14 @@ onUnmounted(() => {
   font-weight: 700;
 }
 
-.progress-track {
-  height: 8px;
-  background: #f0e5ed;
-  border-radius: 20px;
-  margin-top: 25px;
-  overflow: hidden;
-}
-
-.progress-fill {
-  height: 100%;
-  background: #e92c54;
-  transition: width 0.3s;
-}
-
 .lesson-content {
   max-width: 600px;
   margin: 55px auto;
   text-align: center;
+
+  @media (max-width: 600px) {
+    margin: 35px auto;
+  }
 }
 
 .label {
@@ -345,65 +309,15 @@ onUnmounted(() => {
 h1 {
   font-size: 34px;
   margin: 15px 0 10px;
+
+  @media (max-width: 600px) {
+    font-size: 27px;
+  }
 }
 
 .subtitle {
   color: #77718d;
   margin-bottom: 35px;
-}
-
-.phrase-card {
-  position: relative;
-  padding: 27px;
-  border-radius: 22px;
-  margin-bottom: 17px;
-  text-align: left;
-}
-
-.phrase-card h2 {
-  font-size: 29px;
-  margin: 15px 0;
-}
-
-.phrase-card svg {
-  color: #e92c54;
-}
-
-.russian {
-  background: #f1edf7;
-}
-
-.polish {
-  background: #fce4ec;
-  transition: opacity 0.3s;
-}
-
-.polish.hidden {
-  opacity: 0.65;
-}
-
-.language {
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-  color: #817890;
-}
-
-.polish p {
-  color: #817890;
-  font-size: 13px;
-}
-
-.active {
-  color: #e92c54;
-  animation: pulse 0.8s infinite alternate;
-}
-
-@keyframes pulse {
-  to {
-    opacity: 0.3;
-    transform: scale(1.2);
-  }
 }
 
 .status {
@@ -413,71 +327,9 @@ h1 {
   font-size: 15px;
 }
 
-.controls {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 35px;
-}
-
-.control-button {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  border: none;
-  background: #f1edf5;
-  color: #655b83;
-  cursor: pointer;
-}
-
-.play-button {
-  width: 76px;
-  height: 76px;
-  border: none;
-  border-radius: 50%;
-  background: #e92c54;
-  color: white;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  cursor: pointer;
-  box-shadow: 0 8px 20px #e92c5435;
-}
-
-.stop-button {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 25px auto;
-  padding: 10px 20px;
-  border: 1px solid #eee4ed;
-  border-radius: 12px;
-  background: white;
-  color: #655b83;
-  cursor: pointer;
-}
-
 .empty {
   padding: 100px 20px;
   text-align: center;
-}
-
-@media (max-width: 600px) {
-  .lesson-page {
-    padding: 15px;
-  }
-
-  .lesson-content {
-    margin: 35px auto;
-  }
-
-  h1 {
-    font-size: 27px;
-  }
-
-  .phrase-card h2 {
-    font-size: 24px;
-  }
 }
 
 .settings-controls {
@@ -485,6 +337,13 @@ h1 {
   align-items: center;
   gap: 24px;
   margin-left: 20px;
+
+  @media (max-width: 700px) {
+    flex-direction: column;
+    align-items: stretch;
+    margin: 15px 0;
+    width: 100%;
+  }
 }
 
 .setting {
@@ -494,12 +353,14 @@ h1 {
   min-width: 150px;
 }
 
-.setting label {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  font-size: 12px;
-  color: #777;
+.setting {
+  label {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
+    color: #777;
+  }
 }
 
 .setting label span {
@@ -507,18 +368,11 @@ h1 {
   font-weight: 600;
 }
 
-.setting input {
-  width: 100%;
-  accent-color: #e56b85;
-  cursor: pointer;
-}
-
-@media (max-width: 700px) {
-  .settings-controls {
-    flex-direction: column;
-    align-items: stretch;
-    margin: 15px 0;
+.setting {
+  input {
     width: 100%;
+    accent-color: #e56b85;
+    cursor: pointer;
   }
 }
 </style>
