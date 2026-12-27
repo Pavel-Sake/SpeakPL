@@ -22,8 +22,9 @@
 
 <script setup lang="ts">
 import { Play, Pause, SkipBack, SkipForward } from 'lucide-vue-next'
+import { onMounted, onUnmounted } from 'vue'
 
-defineProps<{
+const props = defineProps<{
   isPlaying: boolean
 }>()
 
@@ -49,6 +50,29 @@ function pause(): void {
 function next(): void {
   emit('next')
 }
+
+function handleKeydown(event: KeyboardEvent): void {
+  if (event.code === 'Space') {
+    event.preventDefault()
+    if (props.isPlaying) {
+      pause()
+    } else {
+      play()
+    }
+  } else if (event.code === 'ArrowRight') {
+    next()
+  } else if (event.code === 'ArrowLeft') {
+    previous()
+  }
+}
+
+onMounted(() => {
+  window.addEventListener('keydown', handleKeydown)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('keydown', handleKeydown)
+})
 </script>
 
 <style scoped>

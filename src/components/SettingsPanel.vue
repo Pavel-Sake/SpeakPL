@@ -8,7 +8,7 @@
         <span>{{ switchSpeed }} сек.</span>
       </label>
 
-      <input v-model.number="switchSpeed" type="range" min="1" max="10" step="1" />
+      <input v-model.number="switchSpeed" type="range" min="0.5" max="10" step="0.5" />
     </div>
 
     <div class="setting">
