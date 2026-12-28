@@ -1,14 +1,10 @@
 import {
   MessageCircle,
-  Plane,
-  House,
-  Utensils,
-  GraduationCap,
-  Briefcase,
-  ChevronRight,
-  Trophy,
+  MessageSquare,
+  CircleHelp,
   Users,
-} from 'lucide-vue-next'
+  Numbers
+} from '@lucide/vue'
 
 interface Topic {
   id: number
@@ -40,23 +36,23 @@ export const topics: Topic[] = [
     id: 3,
     title: 'Цифры и числа 1-20',
     description: 'Учимся считать и называть числа',
-    icon: GraduationCap,
+    icon: Numbers,
     color: 'orange',
     count: 5,
   },
   {
     id: 4,
-    title: 'BYĆ',
+    title: 'BYĆ: утверждения',
     description: '',
-    icon: Utensils,
+    icon: MessageSquare,
     color: 'purple',
     count: 5,
   },
   {
     id: 5,
-    title: 'Быт и жизнь',
+    title: 'BYĆ: вопросы',
     description: 'Общение в повседневной жизни',
-    icon: House,
+    icon: CircleHelp,
     color: 'blue',
     count: 5,
   },

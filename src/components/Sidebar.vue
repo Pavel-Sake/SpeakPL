@@ -43,7 +43,7 @@
   </aside>
 </template>
 <script setup lang="ts">
-import { Home, BookOpen, Dumbbell, ChartNoAxesColumnIncreasing, Settings } from 'lucide-vue-next'
+import { Home, BookOpen, Dumbbell, ChartNoAxesColumnIncreasing, Settings } from '@lucide/vue'
 
 const menuItems = [
   { title: 'Главная', icon: Home, path: '/' },

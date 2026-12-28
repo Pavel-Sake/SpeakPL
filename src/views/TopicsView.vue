@@ -35,7 +35,7 @@
 </template>
 
 <script setup lang="ts">
-import { ChevronRight } from 'lucide-vue-next'
+import { ChevronRight } from '@lucide/vue'
 import { topics } from '../data/topics'
 import { type Lesson } from '../types/types'
 import { lessons } from '../data/lessons'

@@ -21,7 +21,7 @@
 </template>
 
 <script setup lang="ts">
-import { Play, Pause, SkipBack, SkipForward } from 'lucide-vue-next'
+import { Play, Pause, SkipBack, SkipForward } from '@lucide/vue'
 import { onMounted, onUnmounted } from 'vue'
 
 const props = defineProps<{

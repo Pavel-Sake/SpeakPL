@@ -11,7 +11,7 @@
 
 <script setup lang="ts">
 import { useRouter, type Router } from 'vue-router'
-import { ArrowLeft } from 'lucide-vue-next'
+import { ArrowLeft } from '@lucide/vue'
 import { type Lesson } from '../types/types'
 
 const router: Router = useRouter()

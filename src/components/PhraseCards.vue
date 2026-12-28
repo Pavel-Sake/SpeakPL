@@ -22,7 +22,7 @@
 
 <script setup lang="ts">
 import { type Lesson } from '../types/types'
-import { Volume2 } from 'lucide-vue-next'
+import { Volume2 } from '@lucide/vue'
 import { computed } from 'vue'
 
 const props = defineProps<{
