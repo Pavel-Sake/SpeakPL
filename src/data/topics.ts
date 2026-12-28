@@ -46,8 +46,8 @@ export const topics: Topic[] = [
   },
   {
     id: 4,
-    title: 'Еда и напитки',
-    description: 'Заказываем еду в ресторане',
+    title: 'BYĆ',
+    description: '',
     icon: Utensils,
     color: 'purple',
     count: 5,

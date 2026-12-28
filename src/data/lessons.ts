@@ -7,4 +7,6 @@ type LessonsByTopic = {
   [topicId: string]: Lesson[]
 }
 
+// key: topicId, value: array of lessons
+
 export const lessons: LessonsByTopic = { '1': lesson1, '2': lesson2, '3': lesson2Words }

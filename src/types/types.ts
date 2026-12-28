@@ -6,7 +6,6 @@ export enum LANGUAGE {
 
 export interface Lesson {
   id: number
-  topicId: number
   russian: string
   polish: string
 }
