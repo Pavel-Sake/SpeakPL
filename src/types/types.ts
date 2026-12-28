@@ -4,6 +4,12 @@ export enum LANGUAGE {
   ENGLISH = 'english',
 }
 
+export enum LOCALE {
+  POLISH = 'pl-PL',
+  RUSSIAN = 'ru-RU',
+  ENGLISH = 'en-US',
+}
+
 export interface Lesson {
   id: number
   russian: string

@@ -35,6 +35,9 @@
             :show-polish="showPolish"
             :sourcesLanguage="LANGUAGE.RUSSIAN"
             :targetLanguage="LANGUAGE.POLISH"
+            :sourcesLocale="LOCALE.RUSSIAN"
+            :targetLocale="LOCALE.POLISH"
+            @playAudio="playAudio"
           />
 
           <!-- Status -->
@@ -77,7 +80,7 @@ import ControlsComponent from '../components/ControlsComponent.vue'
 import ProgressTrack from '../components/ProgressTrack.vue'
 import StepHeader from '../components/StepHeader.vue'
 import PhraseCards from '../components/PhraseCards.vue'
-import { LANGUAGE } from '../types/types'
+import { LANGUAGE, LOCALE } from '../types/types'
 import SettingsPanel from '../components/SettingsPanel.vue'
 
 const route: RouteLocationNormalizedLoaded = useRoute()
@@ -134,6 +137,10 @@ const progress: Ref<number> = computed(() =>
   topicLessons.value.length ? ((currentIndex.value + 1) / topicLessons.value.length) * 100 : 0,
 )
 
+function playAudio(payload: { text: string; language: string }): void {
+  speak(payload.text, payload.language)
+}
+
 // Остановка таймера и голоса
 function stop(): void {
   isPlaying.value = false
@@ -189,7 +196,7 @@ async function playLesson(id: number): Promise<void> {
   // Русское предложение
   currentStage.value = LANGUAGE.RUSSIAN
 
-  await speak(lesson.russian, 'ru-RU')
+  await speak(lesson.russian, LOCALE.RUSSIAN)
 
   if (!isCurrent(id)) return
 
@@ -201,7 +208,7 @@ async function playLesson(id: number): Promise<void> {
   showPolish.value = true
   currentStage.value = LANGUAGE.POLISH
 
-  await speak(lesson.polish, 'pl-PL')
+  await speak(lesson.polish, LOCALE.POLISH)
 
   if (!isCurrent(id)) return
 

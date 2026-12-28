@@ -5,7 +5,11 @@
 
       <h2>{{ sourcesLanguageText }}</h2>
 
-      <Volume2 :size="22" :class="{ active: currentStage === sourcesLanguage }" />
+      <Volume2
+        :size="24"
+        :class="['volumeIcon', { active: currentStage === sourcesLanguage }]"
+        @click="playAudio(sourcesLanguageText, sourcesLocale)"
+      />
     </section>
 
     <section class="phrase-card targetCard" :class="{ hidden: !showPolish }">
@@ -13,7 +17,12 @@
 
       <h2>{{ showPolish ? targetLanguageText : '••••••••••' }}</h2>
 
-      <Volume2 v-if="showPolish" :size="22" :class="{ active: currentStage === targetLanguage }" />
+      <Volume2
+        v-if="showPolish"
+        :size="24"
+        :class="['volumeIcon', { active: currentStage === targetLanguage }]"
+        @click="playAudio(targetLanguageText, targetLocale)"
+      />
 
       <p v-if="!showPolish">Перевод появится после русского предложения</p>
     </section>
@@ -31,6 +40,12 @@ const props = defineProps<{
   showPolish: boolean
   sourcesLanguage: string
   targetLanguage: string
+  sourcesLocale: string
+  targetLocale: string
+}>()
+
+const emit = defineEmits<{
+  (e: 'playAudio', payload: { text: string; language: string }): void
 }>()
 
 const sourcesLanguageText = computed(
@@ -39,6 +54,10 @@ const sourcesLanguageText = computed(
 const targetLanguageText = computed(
   () => props.currentLesson[props.targetLanguage as keyof Lesson] as string,
 )
+
+function playAudio(text: string, language: string): void {
+  emit('playAudio', { text, language })
+}
 </script>
 
 <style scoped lang="scss">
@@ -90,6 +109,10 @@ const targetLanguageText = computed(
   font-weight: 800;
   letter-spacing: 1.5px;
   color: #817890;
+}
+
+.volumeIcon {
+  cursor: pointer;
 }
 
 .active {
