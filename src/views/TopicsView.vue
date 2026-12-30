@@ -19,12 +19,13 @@
         class="topic-card"
         :class="topic.color"
       >
+        <div class="topics-number">{{ topic.id }}</div>
         <div class="topic-icon">
           <component :is="topic.icon" :size="43" />
         </div>
 
         <div class="topic-info">
-          <h3>{{ topic.title }}: {{ topic.id }}</h3>
+          <h3>{{ topic.title }}</h3>
           <p>{{ topicCount(topic.id) }} фраз</p>
         </div>
 
@@ -48,6 +49,9 @@ function topicCount(topicId: number): number {
 
 <style scoped>
 .topics-page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   padding: 20px;
   min-height: calc(100vh - 40px);
   background: #fcf9fd;
@@ -66,6 +70,7 @@ function topicCount(topicId: number): number {
 
   display: flex;
   align-items: center;
+  flex-shrink: 0;
 
   background: linear-gradient(110deg, #fce0eb, #f9e9f5);
 }
@@ -101,6 +106,10 @@ function topicCount(topicId: number): number {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 22px;
+
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
   margin-top: 30px;
 }
 
@@ -110,6 +119,8 @@ function topicCount(topicId: number): number {
   display: flex;
   align-items: center;
   gap: 28px;
+
+  position: relative;
 
   text-decoration: none;
   color: inherit;
@@ -123,6 +134,22 @@ function topicCount(topicId: number): number {
 .topic-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 8px 25px #29204412;
+}
+
+.topics-number {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  color: var(--accent);
+  background: #ffffff55;
 }
 
 /* Colors */

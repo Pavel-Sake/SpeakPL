@@ -63,7 +63,7 @@ const menuItems = [
   position: relative;
   width: 218px;
   min-width: 218px;
-  height: 100vh;
+  height: 100%;
   overflow: hidden;
   padding: 38px 15px;
   box-sizing: border-box;

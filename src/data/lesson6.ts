@@ -1,6 +1,5 @@
 import { type Lesson } from '../types/types'
 
-
 // title: 'MIEĆ', id: 6 утверждения
 
 export const lesson6: Lesson[] = [
@@ -75,17 +74,17 @@ export const lesson6: Lesson[] = [
   // ONO — Оно
   {
     id: 13,
-    russian: 'У него есть маленькое окно.',
+    russian: 'Оно имеет маленькое окно.',
     polish: 'Ono ma małe okno.',
   },
   {
     id: 14,
-    russian: 'У него есть большое колесо.',
+    russian: 'Оно имеет большое колесо.',
     polish: 'Ono ma duże koło.',
   },
   {
     id: 15,
-    russian: 'У него есть своё место.',
+    russian: 'Оно имеет своё место.',
     polish: 'Ono ma swoje miejsce.',
   },
 
@@ -156,4 +155,4 @@ export const lesson6: Lesson[] = [
     russian: 'У них есть комнаты для гостей.',
     polish: 'One mają pokoje dla gości.',
   },
-];
+]

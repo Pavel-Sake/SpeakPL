@@ -25,11 +25,14 @@ body {
 .app {
   display: flex;
   gap: 12px;
+  height: 100dvh;
+  min-height: 0;
   padding: 20px;
 }
 
 .content {
   flex: 1;
   min-width: 0;
+  height: 100%;
 }
 </style>
