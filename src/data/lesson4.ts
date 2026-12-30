@@ -2,7 +2,7 @@ import { type Lesson } from '../types/types'
 
 
 // title: 'BYĆ', id: 4 утверждения
-export const lesson4: Lesson[] = [
+ export const lesson4: Lesson[] = [
   // JA — Я
   {
     id: 1,

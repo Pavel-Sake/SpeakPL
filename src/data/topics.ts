@@ -56,4 +56,20 @@ export const topics: Topic[] = [
     color: 'blue',
     count: 5,
   },
+  {
+    id: 6,
+    title: 'MIEĆ: утверждения',
+    description: '',
+    icon: MessageSquare,
+    color: 'purple',
+    count: 5,
+  },
+  {
+    id: 7,
+    title: 'MIEĆ: вопросы',
+    description: '',
+    icon: CircleHelp,
+    color: 'blue',
+    count: 5,
+  },
 ]
